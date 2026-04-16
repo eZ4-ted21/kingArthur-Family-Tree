@@ -6,6 +6,17 @@ a list of people corresponding to relationship.
 I would be deeply thankful if you have any comments for your observations and 
 issues encountered while using the app for more improvements in the future.
 
+##Solution for the Problem
+I am just using a json file as a storage where i can map the family tree. with
+json file i can create a simple code that can simply add a child info on it.
+
+the tricky part is finding the list of people corresponding to the name and relationship
+given like sbiligs, in-laws and aunt or uncle. 
+
+Since there is no built-in function in python that can access keys back from the
+target person that is pointed at, I used a recursive depth-first search over a nested 
+dictionary structure to solve the problem.
+
 ## Storage
 tree.json 
 
