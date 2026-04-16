@@ -1,0 +1,131 @@
+{
+    "King-Arthur": {
+        "Gender": "Male",
+        "Partner": {
+            "Queen-Margaret": {
+                "Gender": "Female",
+                "Children": {
+                    "Bill": {
+                        "Gender": "Male",
+                        "Partner": {
+                            "Flora": {
+                                "Gender": "Female",
+                                "Children": {
+                                    "Victoire": {
+                                        "Gender": "Female",
+                                        "Partner": {
+                                            "Ted": {
+                                                "Gender": "Male"
+                                            }
+                                        },
+                                        "Children": {
+                                            "Remus": {
+                                                "Gender": "Male"
+                                            }
+                                        }
+                                    },
+                                    "Dominique": {
+                                        "Gender": "Female"
+                                    },
+                                    "Louis": {
+                                        "Gender": "Male"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Charlie": {
+                        "Gender": "Male"
+                    },
+                    "Percey": {
+                        "Gender": "Male",
+                        "Partner": {
+                            "Audrey": {
+                                "Gender": "Female",
+                                "Children": {
+                                    "Molly": {
+                                        "Gender": "Female"
+                                    },
+                                    "Lucy": {
+                                        "Gender": "Female"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Ronald": {
+                        "Gender": "Male",
+                        "Partner": {
+                            "Helen": {
+                                "Gender": "Female",
+                                "Children": {
+                                    "Hugo": {
+                                        "Gender": "Male"
+                                    },
+                                    "Rose": {
+                                        "Gender": "Female",
+                                        "Partner": {
+                                            "Malfoy": {
+                                                "Gender": "Male"
+                                            }
+                                        },
+                                        "Children": {
+                                            "Aster": {
+                                                "Gender": "Female"
+                                            },
+                                            "Draco": {
+                                                "Gender": "Male"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Ginerva": {
+                        "Gender": "Female",
+                        "Partner": {
+                            "Harry": {
+                                "Gender": "Male"
+                            }
+                        },
+                        "Children": {
+                            "James": {
+                                "Gender": "Male",
+                                "Partner": {
+                                    "Darcy": {
+                                        "Gender": "Female",
+                                        "Children": {
+                                            "William": {
+                                                "Gender": "Male"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "Albus": {
+                                "Gender": "Male",
+                                "Partner": {
+                                    "Alice": {
+                                        "Gender": "Female",
+                                        "Children": {
+                                            "Ron": {
+                                                "Gender": "Male"
+                                            },
+                                            "Ginny": {
+                                                "Gender": "Female"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "Lily": {
+                                "Gender": "Female"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
