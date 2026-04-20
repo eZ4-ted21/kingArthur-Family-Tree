@@ -3,15 +3,10 @@ from search_path import SearchPath
 from Enums.task_status import TaskStatus
 from Enums.task_and_relationship import Task, Relationship
 from add_children.add_child import AddChild
-from relationship.sons import GetSons
 from relationship.siblings import GetSiblings
-from relationship.daughters import GetDaughters
-from relationship.brother_in_law import GetBrotherInLaw
-from relationship.sister_in_law import GetSisterInLaw
-from relationship.maternal_aunt import GetMaternalAunt
-from relationship.maternal_uncle import GetMaternalUncle
-from relationship.paternal_aunt import GetPaternalAunt
-from relationship.paternal_uncle import GetPaternalUncle
+from relationship.get_daughters_or_sons import GetSons, GetDaughters
+from relationship.get_in_laws import GetBrotherInLaw, GetSisterInLaw
+from relationship.get_aunt_or_uncle import GetMaternalAunt, GetMaternalUncle, GetPaternalAunt, GetPaternalUncle
 
 def get_family_tree() -> dict:
     """
@@ -49,42 +44,51 @@ def main():
         if not person_data:
             print(TaskStatus.person_not_found.value)
         else:
-            if input_data['task'].lower() == Task.ADD_CHILD.value.lower():
-                AddChild(family_tree, input_data['name'],  person_data, input_data['child_name'], input_data['gender']).add_child()#passed
+            task_list : list = [t.value for t in Task]
+            if input_data['task'] in task_list:
+                if input_data['task'] == Task.ADD_CHILD.value:
+                    AddChild(family_tree, input_data['name'],  person_data, input_data['child_name'], input_data['gender']).add_child()#passed
+                    return
 
-            if input_data['task'].lower() == Task.GET_RELATIONSHIP.value.lower():
-                relationship: str = input_data['relationship']
-                result : str|list|None = None
+                if input_data['task'] == Task.GET_RELATIONSHIP.value:
+                    relationships : list = [r.value for r in Relationship]
+                    relationship: str = input_data['relationship']
+                    if relationship in relationships:
+                        result : str|list|None = None
 
-                if relationship.lower() == Relationship.siblings.value.lower(): #passed
-                    result = GetSiblings(family_tree, input_data['name']).get_siblings().result
+                        if relationship.lower() == Relationship.siblings.value.lower(): #passed
+                            result = GetSiblings(family_tree, input_data['name']).get_siblings().result
 
-                if relationship.lower() == Relationship.brother_in_law.value.lower(): #passed
-                    result = GetBrotherInLaw(family_tree, input_data['name'], person_data).get_brother_in_law().result
+                        if relationship.lower() == Relationship.brother_in_law.value.lower(): #passed
+                            result = GetBrotherInLaw(family_tree, input_data['name'], person_data).get_names().result
 
-                if relationship.lower() == Relationship.son.value.lower(): #passed
-                    result = GetSons(family_tree, input_data['name'], person_data).get_sons().result
+                        if relationship.lower() == Relationship.son.value.lower(): #passed
+                            result = GetSons(family_tree, input_data['name'], person_data).get_names().result
 
-                if relationship.lower() == Relationship.daughters.value.lower(): #passed
-                    result = GetDaughters(family_tree, input_data['name'], person_data).get_daughters().result
+                        if relationship.lower() == Relationship.daughters.value.lower(): #passed
+                            result = GetDaughters(family_tree, input_data['name'], person_data).get_names().result
 
-                if relationship.lower() == Relationship.sister_in_law.value.lower(): #passed
-                    result = GetSisterInLaw(family_tree, input_data['name'], person_data).get_sister_in_law().result
+                        if relationship.lower() == Relationship.sister_in_law.value.lower(): #passed
+                            result = GetSisterInLaw(family_tree, input_data['name'], person_data).get_names().result
 
-                if relationship.lower() == Relationship.maternal_aunt.value.lower():#passed
-                    result = GetMaternalAunt(family_tree, input_data['name']).get_maternal_aunt().result
+                        if relationship.lower() == Relationship.maternal_aunt.value.lower():#passed
+                            result = GetMaternalAunt(family_tree, input_data['name']).get_names().result
 
-                if relationship.lower() == Relationship.maternal_uncle.value.lower():#passed
-                    result = GetMaternalUncle(family_tree, input_data['name']).get_maternal_uncle().result
+                        if relationship.lower() == Relationship.maternal_uncle.value.lower():#passed
+                            result = GetMaternalUncle(family_tree, input_data['name']).get_names().result
 
-                if relationship.lower() == Relationship.paternal_aunt.value.lower():#passed
-                    result = GetPaternalAunt(family_tree, input_data['name']).get_paternal_aunt().result
+                        if relationship.lower() == Relationship.paternal_aunt.value.lower():#passed
+                            result = GetPaternalAunt(family_tree, input_data['name']).get_names().result
 
-                if relationship.lower() == Relationship.paternal_uncle.value.lower():#passed
-                    result = GetPaternalUncle(family_tree, input_data['name']).get_paternal_uncle().result
-                if isinstance(result, list):
-                    result = ' '.join(result)
-                print(result)
+                        if relationship.lower() == Relationship.paternal_uncle.value.lower():#passed
+                            result = GetPaternalUncle(family_tree, input_data['name']).get_names().result
+                        if isinstance(result, list):
+                            result = ' '.join(result)
+                        print(result)
+                    else:
+                        print(f'Relationship not available, use any relationship in the list : {relationships}')
+                else:
+                    print(f'Task not Found, Please use any task inside the list : {task_list}')
     except Exception as e:
         print(e)
 

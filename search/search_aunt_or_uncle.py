@@ -1,6 +1,6 @@
 from search_path import SearchPath
-from search.get_all_children import GetChildren
-from search.get_gender import GetGender
+from search.search_children import GetChildren
+from search.search_gender import GetGender
 
 aunt_or_uncle_map: dict[str, dict[str, int] | dict[str, str]] = {
     "maternal" : {

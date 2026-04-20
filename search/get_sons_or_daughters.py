@@ -1,7 +1,7 @@
-from search.get_gender import GetGender
+from search.search_gender import GetGender
 from search_path import SearchPath
 from search.validation import Validation
-from search.get_all_children import GetChildren
+from search.search_children import GetChildren
 from Enums.gender import Gender
 
 

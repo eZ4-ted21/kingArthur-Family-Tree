@@ -7,15 +7,17 @@ I would be deeply thankful if you have any comments for your observations and
 issues encountered while using the app for more improvements in the future.
 
 ##Solution for the Problem
-I am just using a json file as a storage where i can map the family tree. with
-json file i can create a simple code that can simply add a child info on it.
+I am just using a JSON file as a storage where I can map the family tree. with
+JSON file I can create a simple code that can simply add a child info on it.
 
 the tricky part is finding the list of people corresponding to the name and relationship
-given like sbiligs, in-laws and aunt or uncle. 
+given like siblings, in-laws and aunt or uncle. 
 
 Since there is no built-in function in python that can access keys back from the
 target person that is pointed at, I used a recursive depth-first search over a nested 
 dictionary structure to solve the problem.
+
+I also use Factory Method design pattern on the structure of getting relationships.
 
 ## Storage
 tree.json 
@@ -49,7 +51,7 @@ ADD_CHILD Flora Stella Female
 
 *Note : 
     - make sure that the Mother's Name existed on the tree.json
-    - avoid using double names on child name like "Harly Queen". it will cause an error
+    - avoid using double names on child name like "Harley Queen". it will cause an error
     - Gender is also strictly limited to Male and Female only. using other gender
       will get Pydantic validation error.
 

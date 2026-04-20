@@ -1,4 +1,4 @@
-from search.get_all_children import GetChildren
+from search.search_children import GetChildren
 from models.relationship_models import Siblings
 
 class GetSiblings:

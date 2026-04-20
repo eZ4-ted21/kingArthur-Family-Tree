@@ -1,5 +1,5 @@
 from search.validation import Validation
-from search.get_gender import GetGender
+from search.search_gender import GetGender
 import json
 from search_path import SearchPath
 from Enums.gender import Gender

@@ -1,6 +1,6 @@
 from search_path import SearchPath
-from search.get_gender import GetGender
-from search.get_partner import GetPartner
+from search.search_gender import GetGender
+from search.search_partner import GetPartner
 from relationship.siblings import GetSiblings
 
 class InLaws:
