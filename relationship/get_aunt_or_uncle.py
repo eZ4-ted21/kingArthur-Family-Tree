@@ -127,3 +127,18 @@ class GetPaternalUncle:
             return PaternalUncle(result=data)
         except Exception as e:
             print(f"Error on Getting Paternal Uncle: {e}")
+
+
+class GetAuntOrUncleFactory:
+    @staticmethod
+    def execute(relationship, family_tree:dict, name:str, person_data:dict) -> list | None:
+        result: list | None = None
+        if relationship == Relationship.maternal_aunt.value.lower():
+            result = GetMaternalAunt(family_tree, name).get_names().result
+        if relationship == Relationship.maternal_uncle.value.lower():
+            result = GetMaternalUncle(family_tree, name).get_names().result
+        if relationship == Relationship.paternal_aunt.value.lower():
+            result = GetPaternalAunt(family_tree, name).get_names().result
+        if relationship == Relationship.paternal_uncle.value.lower():
+            result = GetPaternalUncle(family_tree, name).get_names().result
+        return result

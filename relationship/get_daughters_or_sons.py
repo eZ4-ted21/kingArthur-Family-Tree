@@ -1,5 +1,6 @@
 from search.get_sons_or_daughters import SonsOrDaughters
 from models.relationship_models import Daughters, Sons
+from Enums.task_and_relationship import Relationship
 from Enums.gender import Gender
 from abc import ABC
 
@@ -72,3 +73,14 @@ class GetSons(GetSonsOrDaughters):
             return Sons(result=sons)
         except Exception as e:
             print(f'Error encountered get_sons : {e}')
+
+
+class GetSonsOrDaughtersFactory:
+    @staticmethod
+    def execute(relationship, family_tree:dict, name:str, person_data:dict) -> list | None:
+        result: list | None = None
+        if relationship == Relationship.daughters.value.lower():
+            result = GetDaughters(family_tree, name, person_data).get_names().result
+        if relationship == Relationship.son.value.lower():
+            result = GetSons(family_tree, name, person_data).get_names().result
+        return result

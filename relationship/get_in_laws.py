@@ -1,5 +1,7 @@
 from Enums.gender import Gender
+from Enums.task_and_relationship import Relationship
 from search.get_in_laws import InLaws
+from Enums.task_and_relationship import Relationship
 from models.relationship_models import SisterInLaw,BrotherInLaw
 from abc import ABC
 
@@ -7,7 +9,6 @@ class GetInLaws(ABC):
 
     def get_names(self):
         pass
-
 
 class GetSisterInLaw(GetInLaws):
 
@@ -77,3 +78,14 @@ class GetBrotherInLaw(GetInLaws):
             return BrotherInLaw(result=brother_in_law)
         except Exception as e:
             print(f'Error Encountered on Getting Brother In Law: {e}')
+
+
+class GetInLawsFactory:
+    @staticmethod
+    def execute(relationship, family_tree:dict, name:str, person_data:dict) -> list | None:
+        result: list | None = None
+        if relationship == Relationship.sister_in_law.value.lower():
+            result = GetSisterInLaw(family_tree, name, person_data).get_names().result
+        if relationship == Relationship.brother_in_law.value.lower():
+            result = GetBrotherInLaw(family_tree, name, person_data).get_names().result
+        return result

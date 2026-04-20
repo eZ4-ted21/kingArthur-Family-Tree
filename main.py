@@ -4,9 +4,13 @@ from Enums.task_status import TaskStatus
 from Enums.task_and_relationship import Task, Relationship
 from add_children.add_child import AddChild
 from relationship.siblings import GetSiblings
-from relationship.get_daughters_or_sons import GetSons, GetDaughters
-from relationship.get_in_laws import GetBrotherInLaw, GetSisterInLaw
-from relationship.get_aunt_or_uncle import GetMaternalAunt, GetMaternalUncle, GetPaternalAunt, GetPaternalUncle
+
+from relationship.get_daughters_or_sons import GetSonsOrDaughtersFactory
+from relationship.get_in_laws import GetInLawsFactory
+
+# from relationship.get_aunt_or_uncle import GetMaternalAunt, GetMaternalUncle, GetPaternalAunt, GetPaternalUncle
+from relationship.get_aunt_or_uncle import GetAuntOrUncleFactory
+
 
 def get_family_tree() -> dict:
     """
@@ -59,29 +63,26 @@ def main():
                         if relationship.lower() == Relationship.siblings.value.lower(): #passed
                             result = GetSiblings(family_tree, input_data['name']).get_siblings().result
 
-                        if relationship.lower() == Relationship.brother_in_law.value.lower(): #passed
-                            result = GetBrotherInLaw(family_tree, input_data['name'], person_data).get_names().result
+                        if relationship.lower() in [
+                            Relationship.brother_in_law.value.lower(),
+                            Relationship.sister_in_law.value.lower()
+                        ]:
+                            result = GetInLawsFactory().execute(relationship.lower(), family_tree, input_data['name'], person_data)
 
-                        if relationship.lower() == Relationship.son.value.lower(): #passed
-                            result = GetSons(family_tree, input_data['name'], person_data).get_names().result
+                        if relationship.lower() in [
+                            Relationship.son.value.lower(),
+                            Relationship.daughters.value.lower()
+                        ]:
+                            result = GetSonsOrDaughtersFactory().execute(relationship.lower(), family_tree, input_data['name'], person_data)
 
-                        if relationship.lower() == Relationship.daughters.value.lower(): #passed
-                            result = GetDaughters(family_tree, input_data['name'], person_data).get_names().result
+                        if relationship.lower() in [
+                            Relationship.maternal_aunt.value.lower(),
+                            Relationship.maternal_uncle.value.lower(),
+                            Relationship.paternal_aunt.value.lower(),
+                            Relationship.paternal_uncle.value.lower()
+                        ]:
+                            result = GetAuntOrUncleFactory().execute(relationship.lower(), family_tree, input_data['name'], person_data)
 
-                        if relationship.lower() == Relationship.sister_in_law.value.lower(): #passed
-                            result = GetSisterInLaw(family_tree, input_data['name'], person_data).get_names().result
-
-                        if relationship.lower() == Relationship.maternal_aunt.value.lower():#passed
-                            result = GetMaternalAunt(family_tree, input_data['name']).get_names().result
-
-                        if relationship.lower() == Relationship.maternal_uncle.value.lower():#passed
-                            result = GetMaternalUncle(family_tree, input_data['name']).get_names().result
-
-                        if relationship.lower() == Relationship.paternal_aunt.value.lower():#passed
-                            result = GetPaternalAunt(family_tree, input_data['name']).get_names().result
-
-                        if relationship.lower() == Relationship.paternal_uncle.value.lower():#passed
-                            result = GetPaternalUncle(family_tree, input_data['name']).get_names().result
                         if isinstance(result, list):
                             result = ' '.join(result)
                         print(result)
