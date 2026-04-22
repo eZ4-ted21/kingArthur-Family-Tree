@@ -4,11 +4,10 @@ from Enums.task_status import TaskStatus
 from Enums.task_and_relationship import Task, Relationship
 from add_children.add_child import AddChild
 from relationship.siblings import GetSiblings
-
+from task_builder import GetTask
 from relationship.get_daughters_or_sons import GetSonsOrDaughtersFactory
 from relationship.get_in_laws import GetInLawsFactory
 
-# from relationship.get_aunt_or_uncle import GetMaternalAunt, GetMaternalUncle, GetPaternalAunt, GetPaternalUncle
 from relationship.get_aunt_or_uncle import GetAuntOrUncleFactory
 
 
@@ -23,26 +22,10 @@ def get_family_tree() -> dict:
         data : dict = json.load(family_tree)
     return data
 
-def get_task_info() -> dict:
-    """
-    behavior:
-        - reads task information from input_value.txt file and re-structure it to a dictionary as task_data
-    :return: task_data
-    """
-    with open('input_value.txt') as input_data:
-        task_info : list = input_data.read().split()
-        task_data : dict = {"task": task_info[0], "name": task_info[1]}
-        if task_data["task"].lower() == Task.ADD_CHILD.value.lower():
-            task_data["child_name"] = task_info[2]
-            task_data["gender"] = task_info[3]
-        if task_data["task"].lower() == Task.GET_RELATIONSHIP.value.lower():
-            task_data["relationship"] = task_info[2]
-    return task_data
-
 def main():
     try:
         family_tree :dict = get_family_tree()
-        input_data : dict = get_task_info()
+        input_data :dict = GetTask().get_task()
 
         person_data : dict= SearchPath().find_person(family_tree, input_data['name'])
         if not person_data:
@@ -75,6 +58,7 @@ def main():
                         ]:
                             result = GetSonsOrDaughtersFactory().execute(relationship.lower(), family_tree, input_data['name'], person_data)
 
+
                         if relationship.lower() in [
                             Relationship.maternal_aunt.value.lower(),
                             Relationship.maternal_uncle.value.lower(),
@@ -88,8 +72,8 @@ def main():
                         print(result)
                     else:
                         print(f'Relationship not available, use any relationship in the list : {relationships}')
-                else:
-                    print(f'Task not Found, Please use any task inside the list : {task_list}')
+            else:
+                print(f'Task not Found, Please use any task inside the list : {task_list}')
     except Exception as e:
         print(e)
 
