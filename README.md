@@ -17,7 +17,7 @@ Since there is no built-in function in python that can access keys back from the
 target person that is pointed at, I used a recursive depth-first search over a nested 
 dictionary structure to solve the problem.
 
-I also use Factory Method design pattern on the structure of getting relationships.
+I also use Abstract Factory design pattern on the structure of getting relationships.
 
 ## Storage
 tree.json 
