@@ -1,5 +1,5 @@
 from Enums.gender import Gender
-from search.get_in_laws import GetAllInLaws
+from search.search_in_laws import GetAllInLaws
 from Enums.task_and_relationship import Relationship
 from models.relationship_models import SisterInLaw,BrotherInLaw
 from abc import ABC

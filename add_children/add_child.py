@@ -1,7 +1,7 @@
 from search.validation import Validation
 from search.search_gender import GetGender
 import json
-from search_path import SearchPath
+from search.search_path import SearchPath
 from Enums.gender import Gender
 from Enums.task_status import TaskStatus
 from models.add_child_model import ChildModel

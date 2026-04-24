@@ -1,4 +1,4 @@
-from search_path import SearchPath
+from search.search_path import SearchPath
 from search.search_gender import GetGender
 from search.search_partner import GetPartner
 from relationship.siblings import GetSiblings

@@ -1,4 +1,4 @@
-from search_path import SearchPath
+from search.search_path import SearchPath
 class GetPartner:
     def __init__(self, family_tree:dict, name:str):
         """TODO:"""

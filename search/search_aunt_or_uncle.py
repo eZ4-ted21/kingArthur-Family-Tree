@@ -1,5 +1,5 @@
-from search_path import SearchPath
-from search.search_children import GetChildren
+from search.search_path import SearchPath
+from search.search_children import GetChildrenThroughMother
 from search.search_gender import GetGender
 
 aunt_or_uncle_map: dict[str, dict[str, int] | dict[str, str]] = {
@@ -31,8 +31,8 @@ class AuntOrUncle:
         """TODO : """
         try:
             selected_aunt_or_uncle : list[str] | None = None
-            parent_path : dict = self.family_tree
-            aunt_or_uncle_gender : str = aunt_or_uncle_map[aunt_or_uncle]["gender"]
+            parent_data : dict = self.family_tree
+            aunt_or_uncle_gender : str = str(aunt_or_uncle_map[aunt_or_uncle]["gender"])
             parent_name_index : int = aunt_or_uncle_map[parent]["name_index"]
             parent_path_index : int = aunt_or_uncle_map[parent]["path_index"]
 
@@ -40,15 +40,16 @@ class AuntOrUncle:
             if path[-2] == 'Children' and len(path) > parent_path_index:
                 parent_name : str = path[-parent_name_index]
                 for p in path[:-parent_path_index]:
-                    parent_path = parent_path[p]
-                children : dict = GetChildren.get_all_your_parent_children(parent_path)
-                if isinstance(children, dict):
-                    ch_list : list = [ch for ch in list(children.keys())]
-                    if len(ch_list):
-                        if parent_name in ch_list:
-                            ch_list.remove(parent_name)
-                        if len(ch_list):
-                            selected_aunt_or_uncle = [cl for cl in ch_list if GetGender.get_gender(children[cl]) == aunt_or_uncle_gender]
+                    parent_data = parent_data[p]
+                aunt_or_uncle : dict = GetChildrenThroughMother().get_children_through_mother(parent_data)
+                if isinstance(aunt_or_uncle, dict):
+                    children : list = list(aunt_or_uncle.keys())
+                    if len(children) > 0:
+                        if parent_name in children:
+                            children.remove(parent_name)
+                        if len(children) > 0:
+                            selected_aunt_or_uncle : list[str] | None = [ch for ch in children if GetGender.get_gender(aunt_or_uncle[ch]) == aunt_or_uncle_gender]
+                            selected_aunt_or_uncle = None if len(selected_aunt_or_uncle) == 0 else selected_aunt_or_uncle
             return selected_aunt_or_uncle
         except Exception as e:
             print(e)

@@ -1,5 +1,5 @@
 import json
-from search_path import SearchPath
+from search.search_path import SearchPath
 from Enums.task_status import TaskStatus
 from Enums.task_and_relationship import Task, Relationship
 from add_children.add_child import AddChild
@@ -7,7 +7,6 @@ from relationship.siblings import GetSiblings
 from task_builder import GetTask
 from relationship.get_daughters_or_sons import GetSonsOrDaughtersFactory
 from relationship.get_in_laws import GetInLawsFactory
-
 from relationship.get_aunt_or_uncle import GetAuntOrUncleFactory
 
 
@@ -57,7 +56,6 @@ def main():
                             Relationship.daughters.value.lower()
                         ]:
                             result = GetSonsOrDaughtersFactory().execute(relationship.lower(), family_tree, input_data['name'], person_data)
-
 
                         if relationship.lower() in [
                             Relationship.maternal_aunt.value.lower(),

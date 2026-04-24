@@ -1,4 +1,4 @@
-from search.get_sons_or_daughters import SonsOrDaughters
+from search.search_sons_or_daughters import SonsOrDaughters
 from models.relationship_models import Daughters, Sons
 from Enums.task_and_relationship import Relationship
 from Enums.gender import Gender
